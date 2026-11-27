@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Primary Urdu Typography: Jameel Noori Nastaleeq with automatic Noto Nastaliq Urdu fallback */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('/fonts/JameelNooriNastaleeq.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-urdu: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
+  --font-latin: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --color-emerald-deep: #064E3B;
+  --color-emerald-rich: #047857;
+  --color-emerald-night: #042F25;
+  --color-gold-luxury: #D4AF37;
+  --color-gold-deep: #B8860B;
+  --color-ivory-warm: #FAF8F5;
+  --color-ivory-stone: #F3EFE7;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-urdu {
+  font-family: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
+}
+
+.font-latin {
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle Islamic Geometric Architectural Pattern Overlay for Hero & Footer */
+.islamic-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23064E3B' stroke-opacity='0.055' stroke-width='0.9'%3E%3Cpath d='M44 4 L56 32 L84 44 L56 56 L44 84 L32 56 L4 44 L32 32 Z'/%3E%3Cpath d='M44 16 L51 37 L72 44 L51 51 L44 72 L37 51 L16 44 L37 37 Z'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 88px;
+}
+
+.islamic-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.09' stroke-width='0.9'%3E%3Cpath d='M44 4 L56 32 L84 44 L56 56 L44 84 L32 56 L4 44 L32 32 Z'/%3E%3Cpath d='M44 16 L51 37 L72 44 L51 51 L44 72 L37 51 L16 44 L37 37 Z'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 88px;
+}

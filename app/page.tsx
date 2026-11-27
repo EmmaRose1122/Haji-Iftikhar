@@ -1,0 +1,38 @@
+import AboutSection from '@/components/AboutSection';
+import Footer from '@/components/Footer';
+import HeroSection from '@/components/HeroSection';
+import ImpactCounters from '@/components/ImpactCounters';
+import MediaGallerySection from '@/components/MediaGallerySection';
+import Navbar from '@/components/Navbar';
+import ProjectsSection from '@/components/ProjectsSection';
+import SolarWaterSection from '@/components/SolarWaterSection';
+import { getPortfolioData } from '@/lib/data-service';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const data = await getPortfolioData();
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+      <Navbar brandName={data.profile.full_name} />
+
+      <main className="flex-1">
+        <HeroSection profile={data.profile} />
+        <ImpactCounters stats={data.stats} />
+        <AboutSection profile={data.profile} />
+        <ProjectsSection projects={data.projects} />
+        <SolarWaterSection
+          majorProjects={data.waterMajorProjects}
+          villages={data.waterVillages}
+        />
+        <MediaGallerySection items={data.media} />
+      </main>
+
+      <Footer
+        fullName={data.profile.full_name}
+        subtitle={data.profile.subtitle}
+      />
+    </div>
+  );
+}

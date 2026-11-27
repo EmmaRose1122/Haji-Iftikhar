@@ -1,0 +1,6 @@
+{
+  "name": "حاجی افتخار حسین باؤ — فلاحی و تعلیمی خدمات",
+  "description": "حاجی افتخار حسین باؤ (ڈائریکٹر اسپائر کالج ڈجکوٹ) کی تعلیمی، دینی، فلاحی اور سولر ٹیوب ویل خدمات کا جامع پورٹ فولیو۔",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
