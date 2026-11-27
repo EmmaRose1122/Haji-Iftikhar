@@ -11,8 +11,8 @@
 }
 
 @theme inline {
-  --font-urdu: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
-  --font-latin: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --color-emerald-deep: #064E3B;
   --color-emerald-rich: #047857;
   --color-emerald-night: #042F25;
@@ -24,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,11 +34,11 @@ html {
 }
 
 .font-urdu {
-  font-family: 'Jameel Noori Nastaleeq', var(--font-noto-nastaliq), 'Noto Nastaliq Urdu', serif;
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
 }
 
 .font-latin {
-  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 /* Subtle Islamic Geometric Architectural Pattern Overlay for Hero & Footer */
