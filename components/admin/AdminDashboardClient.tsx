@@ -152,22 +152,22 @@ export default function AdminDashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F1] flex flex-col">
       {/* Executive Admin Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#0F1E2E] text-[#FBF9F5] border-b border-[#D4BA7A]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-4 min-w-0">
+      <header className="sticky top-0 z-30 bg-gradient-to-l from-[#122C4D] via-[#1B406D] to-[#0F243F] text-[#FAF7F1] border-b-2 border-[#C8A252]/70 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-[#D4BA7A] hover:text-white transition-colors whitespace-nowrap shrink-0 leading-[2]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-[#F6DA8D] hover:text-white transition-colors whitespace-nowrap shrink-0 leading-[2]"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
               <span>ویب سائٹ دیکھیں</span>
             </Link>
-            <span aria-hidden="true" className="text-[#D4BA7A]/30">
+            <span aria-hidden="true" className="text-[#F6DA8D]/35 hidden sm:inline">
               |
             </span>
-            <h1 className="text-base sm:text-lg font-bold text-white truncate leading-[2]">
+            <h1 className="hidden sm:block text-base sm:text-lg font-bold text-white truncate leading-[2]">
               ایڈمن ڈیش بورڈ — {profile.full_name}
             </h1>
           </div>
@@ -175,20 +175,20 @@ export default function AdminDashboardClient({
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#D4BA7A]/35 text-xs sm:text-sm text-[#FBF9F5] hover:bg-[#0F1E2E] transition-colors whitespace-nowrap shrink-0 leading-[2]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#F6DA8D]/40 bg-[#0F243F]/70 text-xs sm:text-sm font-medium text-[#FAF7F1] hover:bg-[#1B406D] transition-colors whitespace-nowrap shrink-0 leading-[2]"
           >
-            <LogOut className="w-4 h-4 text-[#D4BA7A]" aria-hidden="true" />
+            <LogOut className="w-4 h-4 text-[#F6DA8D]" aria-hidden="true" />
             <span>لاگ آؤٹ</span>
           </button>
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         {/* Section Tabs */}
         <div
           role="tablist"
           aria-label="ایڈمن پینل سیکشنز"
-          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F3EFE8] border border-[#0F1E2E]/12 rounded-xl mb-8"
+          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F1EBE0] border border-[#0B1626]/12 rounded-xl mb-8"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -200,10 +200,10 @@ export default function AdminDashboardClient({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 leading-[2] ${
+                className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 leading-[2] ${
                   isActive
-                    ? 'bg-[#0F1E2E] text-white shadow-sm'
-                    : 'text-[#2C3B36] hover:text-[#0F1E2E]'
+                    ? 'bg-[#0B1626] text-white shadow-sm'
+                    : 'text-[#2C3B36] hover:text-[#0B1626]'
                 }`}
               >
                 <Icon

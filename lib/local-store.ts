@@ -111,6 +111,21 @@ export function addLocalMedia(
   return { ...created };
 }
 
+export function updateLocalMedia(
+  id: string,
+  patch: Partial<Omit<MediaGalleryItem, 'id'>>
+): MediaGalleryItem | null {
+  const store = getStore();
+  const idx = store.media.findIndex((item) => item.id === id);
+  if (idx === -1) return null;
+
+  store.media[idx] = {
+    ...store.media[idx],
+    ...patch,
+  };
+  return { ...store.media[idx] };
+}
+
 export function deleteLocalMedia(id: string): boolean {
   const store = getStore();
   const prevLen = store.media.length;

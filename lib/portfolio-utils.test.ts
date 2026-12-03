@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_MEDIA_GALLERY, INITIAL_PROJECTS } from '../data/initialData';
+import { addLocalMedia, deleteLocalMedia, updateLocalMedia } from './local-store';
 import {
   filterMediaByType,
   filterProjectsByCategory,
@@ -130,4 +131,35 @@ test('validateMediaInput and validateProfileInput enforce required fields and sa
     profile_image_url: 'javascript:alert(1)',
   });
   assert.equal(badProfile.ok, false);
+});
+
+test('updateLocalMedia edits title, caption, image, thumbnail, media_type, and category', () => {
+  const created = addLocalMedia({
+    title: 'پرانا عنوان',
+    caption: 'پرانی تفصیل',
+    media_type: 'photo',
+    media_url: '/images/mosque-dijkot.jpg',
+    thumbnail_url: '/images/mosque-dijkot.jpg',
+    category: 'religious',
+  });
+
+  const updated = updateLocalMedia(created.id, {
+    title: 'نیا تبدیل شدہ عنوان',
+    caption: 'نئی مکمل تفصیل یہاں درج کی گئی ہے',
+    media_type: 'photo',
+    media_url: '/images/aspire-college.jpg',
+    thumbnail_url: '/images/aspire-college.jpg',
+    category: 'education',
+  });
+
+  assert.ok(updated);
+  assert.equal(updated.id, created.id);
+  assert.equal(updated.title, 'نیا تبدیل شدہ عنوان');
+  assert.equal(updated.caption, 'نئی مکمل تفصیل یہاں درج کی گئی ہے');
+  assert.equal(updated.media_url, '/images/aspire-college.jpg');
+  assert.equal(updated.thumbnail_url, '/images/aspire-college.jpg');
+  assert.equal(updated.category, 'education');
+
+  assert.equal(updateLocalMedia('non-existent-id', { title: 'Test' }), null);
+  assert.equal(deleteLocalMedia(created.id), true);
 });

@@ -16,7 +16,7 @@ export default function SolarWaterSection({
   return (
     <section
       id="water"
-      className="scroll-mt-20 bg-[#F3EFE8] text-[#1A2530] py-18 sm:py-24 border-b border-[#E6E0D6]"
+      className="scroll-mt-20 bg-[#F1EBE0] text-[#142030] py-18 sm:py-24 border-b border-[#DED5C3]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -28,22 +28,22 @@ export default function SolarWaterSection({
           className="text-right max-w-3xl mb-12"
         >
           <div className="inline-flex items-center gap-3 mb-3">
-            <span aria-hidden="true" className="w-8 h-[1.5px] bg-[#9A7B3E]" />
-            <span className="text-sm font-semibold text-[#7D612C] leading-[2]">
+            <span aria-hidden="true" className="w-8 h-[2px] bg-[#C8A252]" />
+            <span className="text-sm font-semibold text-[#8F6D26] leading-[2]">
               صاف پانی اور شمسی توانائی کا دیہی نیٹ ورک
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#0F1E2E] leading-[2] text-balance mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1626] leading-[2] text-balance mb-4">
             سولر ٹیوب ویلز، فلٹریشن پلانٹس اور پختہ کھالوں کا جال
           </h2>
 
-          <p className="text-base sm:text-lg text-[#3D4B59] leading-[2.35]">
+          <p className="text-base sm:text-lg text-[#354554] leading-[2.35]">
             دیہات میں پینے کے صاف پانی کی فراہمی، زرعی سہولت اور بجلی کے مسائل کے مستقل حل کے لیے سولر ٹربائنز، واٹر فلٹریشن پلانٹس اور 11 دیہات میں سولر ٹیوب ویلز مع پختہ کمرے اور کھال تعمیر کیے گئے ہیں۔
           </p>
         </motion.div>
 
-        {/* Three Highlighted Major Water Installations */}
+        {/* Three Highlighted 3D Water Installations */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {majorProjects.map((item, idx) => (
             <motion.div
@@ -52,46 +52,46 @@ export default function SolarWaterSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="rounded-2xl bg-white border border-[#E6E0D6] p-6 sm:p-7 text-right shadow-[0_8px_24px_-18px_rgba(15,30,46,0.14)]"
+              className="surface-3d-light rounded-2xl p-6 sm:p-7 text-right"
             >
               <div className="flex items-center justify-between mb-4">
-                <span className="font-latin tabular-nums text-xs font-semibold tracking-wider text-[#7D612C]">
+                <span className="font-latin tabular-nums text-xs font-bold tracking-wider text-[#8F6D26]">
                   CHAK {item.code}
                 </span>
                 {idx === 2 ? (
-                  <Sun className="w-5 h-5 text-[#9A7B3E]" aria-hidden="true" />
+                  <Sun className="w-5 h-5 text-[#B88F3B]" aria-hidden="true" />
                 ) : (
-                  <Droplets className="w-5 h-5 text-[#9A7B3E]" aria-hidden="true" />
+                  <Droplets className="w-5 h-5 text-[#B88F3B]" aria-hidden="true" />
                 )}
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0F1E2E] leading-[2.1] mb-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#0B1626] leading-[2.1] mb-1">
                 {item.village}
               </h3>
 
-              <p className="text-base font-semibold text-[#7D612C] leading-[2.1] mb-3">
+              <p className="text-base font-semibold text-[#8F6D26] leading-[2.1] mb-3">
                 {item.facility}
               </p>
 
-              <p className="text-sm text-[#3D4B59] leading-[2.3]">
+              <p className="text-sm text-[#354554] leading-[2.3]">
                 {item.summary}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* 11 Villages Midnight Navy Architectural Panel */}
-        <div className="rounded-3xl bg-[#0F1E2E] text-[#FBF9F5] p-6 sm:p-10 border border-[#1E3349]">
+        {/* 11 Villages 3D Royal Sapphire Panel */}
+        <div className="rounded-3xl bg-[#0B1626] text-[#FAF7F1] p-6 sm:p-10 border border-[#E6CA82]/35 shadow-[0_28px_60px_-20px_rgba(7,15,28,0.65)] architectural-grid-dark">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 pb-6 border-b border-white/10 text-right">
             <div>
               <h3 className="text-2xl sm:text-3xl font-bold text-white leading-[2.1]">
                 11 دیہات میں سولر ٹیوب ویلز، پختہ کمرے اور کھال
               </h3>
-              <p className="text-sm sm:text-base text-[#C6D1DC] leading-[2.2] mt-1">
+              <p className="text-sm sm:text-base text-[#C6D3DF] leading-[2.2] mt-1">
                 ہر گاؤں میں مکمل سولر سسٹم، محفوظ مشینری کمرہ اور پختہ پانی کا کھال تعمیر کیا گیا ہے
               </p>
             </div>
-            <div className="text-sm font-semibold text-[#D4BA7A] whitespace-nowrap shrink-0 leading-[2]">
+            <div className="text-sm font-semibold text-[#E6CA82] whitespace-nowrap shrink-0 leading-[2]">
               کل دیہات:{' '}
               <span className="font-latin tabular-nums text-lg text-white">
                 {villages.length}
@@ -110,13 +110,13 @@ export default function SolarWaterSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.35, delay: Math.min(index * 0.035, 0.35) }}
-                className="rounded-xl bg-[#16293E] border border-white/10 hover:border-[#D4BA7A]/55 px-5 py-4 transition-colors text-right"
+                className="surface-3d-dark rounded-xl px-5 py-4 text-right"
               >
                 <div className="flex items-center justify-between gap-3 mb-1.5">
-                  <span className="font-latin tabular-nums text-xs font-semibold text-[#D4BA7A]">
+                  <span className="font-latin tabular-nums text-xs font-bold text-[#E6CA82]">
                     {String(village.id).padStart(2, '0')}
                   </span>
-                  <MapPin className="w-3.5 h-3.5 text-[#D4BA7A]/75 shrink-0" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#E6CA82]/80 shrink-0" aria-hidden="true" />
                 </div>
                 <p className="text-base sm:text-lg font-bold text-white leading-[2.1]">
                   {village.name}

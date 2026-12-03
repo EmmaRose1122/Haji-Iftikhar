@@ -15,7 +15,7 @@ export default async function HomePage() {
   const data = await getPortfolioData();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F5]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F1]">
       <Navbar brandName={data.profile.full_name} />
 
       <main className="flex-1">

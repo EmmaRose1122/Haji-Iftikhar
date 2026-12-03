@@ -6,6 +6,7 @@ import {
   addLocalProject,
   deleteLocalMedia,
   deleteLocalProject,
+  updateLocalMedia,
   updateLocalProfile,
   updateLocalProject,
 } from '@/lib/local-store';
@@ -190,6 +191,41 @@ export async function PATCH(req: NextRequest) {
         return NextResponse.json({ error: 'منصوبہ نہیں ملا۔' }, { status: 404 });
       }
       return NextResponse.json({ ok: true, project: updated });
+    }
+
+    if (body.entity === 'media' && typeof body.id === 'string' && body.id.trim()) {
+      const validation = validateMediaInput(body.payload ?? {});
+      if (!validation.ok || !validation.data) {
+        return NextResponse.json({ error: validation.error }, { status: 400 });
+      }
+
+      const adminSupabase = createAdminSupabaseClient();
+      if (adminSupabase) {
+        const { data, error } = await adminSupabase
+          .from('media_gallery')
+          .update({
+            title: validation.data.title,
+            caption: validation.data.caption,
+            media_type: validation.data.media_type,
+            media_url: validation.data.media_url,
+            thumbnail_url: validation.data.thumbnail_url || null,
+            category: validation.data.category,
+          })
+          .eq('id', body.id)
+          .select('*')
+          .single();
+
+        if (!error && data) {
+          updateLocalMedia(body.id, validation.data);
+          return NextResponse.json({ ok: true, media: data });
+        }
+      }
+
+      const updated = updateLocalMedia(body.id, validation.data);
+      if (!updated) {
+        return NextResponse.json({ error: 'میڈیا آئٹم نہیں ملا۔' }, { status: 404 });
+      }
+      return NextResponse.json({ ok: true, media: updated });
     }
 
     return NextResponse.json({ error: 'اپ ڈیٹ درخواست درست نہیں ہے۔' }, { status: 400 });

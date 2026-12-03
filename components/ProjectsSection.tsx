@@ -28,26 +28,26 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 py-16 sm:py-24 bg-[#FBF9F5] border-b border-[#E6E0D6]"
+      className="scroll-mt-20 py-16 sm:py-24 bg-[#FAF7F1] border-b border-[#DED5C3]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="text-right max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-3">
-              <span aria-hidden="true" className="w-7 h-[1.5px] bg-[#9A7B3E]" />
-              <span className="text-sm font-semibold text-[#7D612C] leading-[2]">
+              <span aria-hidden="true" className="w-8 h-[2px] bg-[#C8A252]" />
+              <span className="text-sm font-semibold text-[#8F6D26] leading-[2]">
                 فلاحی، تعلیمی اور دینی خدمات
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0F1E2E] leading-[2] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1626] leading-[2] text-balance">
               علاقے کی تعمیر و فلاح کے نمایاں منصوبے
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#4A5866] leading-[2.2] max-w-md text-right">
             ذیل میں مختلف شعبہ جات کے مطابق خدمات کی تفصیل منتخب کریں۔ کل ریکارڈ شدہ منصوبے:{' '}
-            <span className="font-latin tabular-nums font-bold text-[#0F1E2E]">
+            <span className="font-latin tabular-nums font-bold text-[#0B1626]">
               {counts.all}
             </span>
           </p>
@@ -57,7 +57,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         <div
           role="tablist"
           aria-label="فلاحی منصوبوں کی کیٹیگریز"
-          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F3EFE8] border border-[#E6E0D6] rounded-xl mb-10"
+          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#EFE8DA] border border-[#DED5C3] rounded-xl mb-10 shadow-inner"
         >
           {PROJECT_FILTER_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -68,24 +68,24 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative px-4 py-2 rounded-lg text-sm sm:text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 leading-[2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1E2E] ${
+                className={`relative px-4 py-2 rounded-lg text-sm sm:text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 leading-[2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1626] ${
                   isActive
-                    ? 'text-[#FBF9F5]'
-                    : 'text-[#303E4C] hover:text-[#0F1E2E]'
+                    ? 'text-[#FAF7F1]'
+                    : 'text-[#2C3A4A] hover:text-[#0B1626]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeProjectCategoryTab"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 bg-[#0F1E2E] rounded-lg shadow-sm"
+                    className="absolute inset-0 bg-[#0B1626] rounded-lg shadow-[0_6px_16px_-4px_rgba(11,22,38,0.45)]"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <span>{tab.labelUr}</span>
                   <span
                     className={`font-latin tabular-nums text-xs ${
-                      isActive ? 'text-[#D4BA7A]' : 'text-[#647280]'
+                      isActive ? 'text-[#E6CA82]' : 'text-[#5C6B7A]'
                     }`}
                   >
                     ({counts[tab.id]})
@@ -96,9 +96,9 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
           })}
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects 3D Grid */}
         {filteredProjects.length === 0 ? (
-          <div className="bg-white border border-[#E6E0D6] rounded-2xl p-12 text-center">
+          <div className="bg-white border border-[#DED5C3] rounded-2xl p-12 text-center">
             <p className="text-lg text-[#4A5866] leading-[2.2]">
               اس کیٹیگری میں فی الحال کوئی منصوبہ درج نہیں ہے۔
             </p>
@@ -117,37 +117,37 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
               return (
                 <article
                   key={project.id}
-                  className="group bg-white rounded-2xl border border-[#E6E0D6] hover:border-[#9A7B3E]/70 p-6 sm:p-7 flex flex-col justify-between transition-colors shadow-[0_6px_24px_-18px_rgba(15,30,46,0.16)]"
+                  className="group surface-3d-light rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
                 >
                   <div className="text-right">
                     {/* Clean unboxed metadata kicker */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7D612C] leading-[2] mb-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8F6D26] leading-[2] mb-2">
                       <span>{catMeta.labelUr}</span>
                       {project.location && (
                         <>
                           <span aria-hidden="true" className="text-[#CBD5E1]">
                             ·
                           </span>
-                          <span className="text-[#5C6773] font-normal">
+                          <span className="text-[#516070] font-normal">
                             {project.location}
                           </span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="text-lg sm:text-[19px] font-bold text-[#0F1E2E] leading-[2.15] mb-3 group-hover:text-[#1F3A56] transition-colors">
+                    <h3 className="text-lg sm:text-[19px] font-bold text-[#0B1626] leading-[2.15] mb-3 group-hover:text-[#193252] transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="text-[15px] text-[#3D4B59] leading-[2.3]">
+                    <p className="text-[15px] text-[#354554] leading-[2.3]">
                       {project.description}
                     </p>
                   </div>
 
                   {project.metric && (
-                    <div className="mt-6 pt-4 border-t border-[#EFEAE0] flex items-center justify-between text-xs text-[#4A5866]">
+                    <div className="mt-6 pt-4 border-t border-[#EFE8DA] flex items-center justify-between text-xs text-[#4A5866]">
                       <span className="leading-[2]">نمایاں اثر</span>
-                      <span className="font-semibold text-[#0F1E2E] leading-[2]">
+                      <span className="font-semibold text-[#0B1626] leading-[2]">
                         {project.metric}
                       </span>
                     </div>

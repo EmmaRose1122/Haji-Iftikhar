@@ -13,13 +13,13 @@
 @theme inline {
   --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
   --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --color-navy-deep: #0F1E2E;
-  --color-navy-rich: #172B40;
-  --color-navy-night: #09131D;
-  --color-brass-luxury: #9A7B3E;
-  --color-brass-soft: #D4BA7A;
-  --color-alabaster: #FBF9F5;
-  --color-stone-soft: #F3EFE8;
+  --color-sapphire-deep: #0B1626;
+  --color-sapphire-rich: #13263E;
+  --color-sapphire-elevated: #193252;
+  --color-gold-royal: #C8A252;
+  --color-gold-bright: #E6CA82;
+  --color-ivory-pearl: #FAF7F1;
+  --color-stone-champagne: #F1EBE0;
 }
 
 html {
@@ -43,16 +43,105 @@ html {
 
 /* Subtle Architectural Grid Overlay for Executive Light Canvas */
 .architectural-grid-light {
+  background-color: #FAF7F1;
   background-image:
-    linear-gradient(to right, rgba(15, 30, 46, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 30, 46, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 22, 38, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 22, 38, 0.038) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Subtle Architectural Pattern Overlay for Midnight Navy Sections */
+/* Dimensional Architectural Grid + Deep Royal Sapphire Stage */
 .architectural-grid-dark {
+  background-color: #0B1626;
   background-image:
-    linear-gradient(to right, rgba(212, 186, 122, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 186, 122, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(230, 202, 130, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 202, 130, 0.06) 1px, transparent 1px),
+    linear-gradient(135deg, #0B1626 0%, #132844 52%, #08101C 100%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+
+/* 3D Perspective Stage & Multi-Layer Tactile Surfaces */
+.stage-3d-perspective {
+  perspective: 1400px;
+}
+
+.surface-3d-light {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFAF6 100%);
+  border: 1px solid rgba(200, 162, 82, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 36px -18px rgba(11, 22, 38, 0.16),
+    0 4px 12px -4px rgba(11, 22, 38, 0.07);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.surface-3d-light:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 162, 82, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 26px 48px -18px rgba(11, 22, 38, 0.22),
+    0 8px 18px -6px rgba(200, 162, 82, 0.14);
+}
+
+.surface-3d-dark {
+  background: linear-gradient(155deg, rgba(25, 50, 82, 0.92) 0%, rgba(12, 26, 46, 0.96) 100%);
+  border: 1px solid rgba(230, 202, 130, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 202, 130, 0.22),
+    0 22px 44px -16px rgba(3, 9, 18, 0.72),
+    0 8px 16px -6px rgba(3, 9, 18, 0.45);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.surface-3d-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 202, 130, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 202, 130, 0.38),
+    0 30px 58px -16px rgba(2, 7, 15, 0.85),
+    0 10px 22px -6px rgba(200, 162, 82, 0.18);
+}
+
+.btn-3d-gold {
+  background: linear-gradient(180deg, #E6C97D 0%, #C49940 100%);
+  color: #091320;
+  border: 1px solid rgba(255, 240, 198, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.7),
+    0 12px 26px -10px rgba(200, 162, 82, 0.55),
+    0 3px 0 0 #8F6D26;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-3d-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.8),
+    0 16px 32px -10px rgba(200, 162, 82, 0.7),
+    0 4px 0 0 #8F6D26;
+}
+
+.btn-3d-gold:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.5),
+    0 6px 14px -8px rgba(200, 162, 82, 0.45),
+    0 1px 0 0 #8F6D26;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-3d-light:hover,
+  .surface-3d-dark:hover,
+  .btn-3d-gold:hover,
+  .btn-3d-gold:active {
+    transform: none;
+  }
 }
