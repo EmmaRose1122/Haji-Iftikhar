@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
 interface ClaimedAdminCredential {
+  username: string;
   salt: string;
   hashHex: string;
   claimedAt: number;
@@ -20,6 +21,11 @@ function getSessionSecret(): string {
     globalThis.__hajiAdminSessionSecret = crypto.randomBytes(32).toString('hex');
   }
   return globalThis.__hajiAdminSessionSecret;
+}
+
+function getConfiguredEnvUsername(): string | null {
+  const raw = process.env.ADMIN_USERNAME?.trim();
+  return raw && raw.length > 0 ? raw : null;
 }
 
 function getConfiguredEnvPasscode(): string | null {
@@ -42,48 +48,73 @@ function safeEqualStrings(a: string, b: string): boolean {
 
 export function getLocalAuthStatus(): {
   envConfigured: boolean;
+  usernameRequired: boolean;
   needsSetup: boolean;
 } {
   const envPass = getConfiguredEnvPasscode();
   if (envPass) {
-    return { envConfigured: true, needsSetup: false };
+    return {
+      envConfigured: true,
+      usernameRequired: Boolean(getConfiguredEnvUsername()),
+      needsSetup: false,
+    };
   }
   return {
     envConfigured: false,
+    usernameRequired: true,
     needsSetup: !globalThis.__hajiAdminClaimedCredential,
   };
 }
 
 /**
- * Atomically claims the one-time first-run admin password when ADMIN_PASSCODE
- * is not configured in the environment. Locks immediately once claimed.
+ * Atomically claims the one-time first-run admin username and passcode when
+ * ADMIN_PASSCODE is not configured in the environment. Locks immediately once claimed.
  */
-export function claimFirstRunAdminPassword(password: string): {
+export function claimFirstRunAdminCredentials(
+  username: string,
+  password: string
+): {
   ok: boolean;
   error?: string;
 } {
   if (getConfiguredEnvPasscode()) {
     return {
       ok: false,
-      error: 'ایڈمن پاس ورڈ پہلے سے ماحول (Environment) میں مقرر ہے۔',
+      error: 'ایڈمن اسناد پہلے سے ماحول (Environment) میں مقرر ہیں۔',
     };
   }
   if (globalThis.__hajiAdminClaimedCredential) {
     return {
       ok: false,
-      error: 'ایڈمن پاس ورڈ پہلے سے سیٹ ہو چکا ہے۔ براہ کرم لاگ ان کریں۔',
+      error: 'ایڈمن اکاؤنٹ پہلے سے سیٹ ہو چکا ہے۔ براہ کرم لاگ ان کریں۔',
     };
   }
+
+  const normalizedUsername = typeof username === 'string' ? username.trim().toLowerCase() : '';
+  if (normalizedUsername.length < 3 || normalizedUsername.length > 64) {
+    return {
+      ok: false,
+      error: 'یوزر نیم کم از کم 3 حروف پر مشتمل ہونا چاہیے۔',
+    };
+  }
+  if (!/^[a-z0-9._@-]+$/.test(normalizedUsername)) {
+    return {
+      ok: false,
+      error: 'یوزر نیم میں صرف انگریزی حروف، اعداد یا (. _ @ -) استعمال کریں۔',
+    };
+  }
+
   if (typeof password !== 'string' || password.trim().length < 6) {
     return {
       ok: false,
-      error: 'پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔',
+      error: 'پاس کوڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔',
     };
   }
 
   const salt = crypto.randomBytes(16).toString('hex');
   const hashHex = hashPassword(password, salt);
   globalThis.__hajiAdminClaimedCredential = {
+    username: normalizedUsername,
     salt,
     hashHex,
     claimedAt: Date.now(),
@@ -92,14 +123,22 @@ export function claimFirstRunAdminPassword(password: string): {
   return { ok: true };
 }
 
-export function verifyLocalAdminPassword(password: string): boolean {
+export function verifyLocalAdminCredentials(username: string, password: string): boolean {
   if (typeof password !== 'string' || !password) {
     return false;
   }
 
+  const normalizedInputUser = typeof username === 'string' ? username.trim().toLowerCase() : '';
   const envPass = getConfiguredEnvPasscode();
+
   if (envPass) {
-    return safeEqualStrings(password, envPass);
+    const envUser = getConfiguredEnvUsername();
+    const passMatches = safeEqualStrings(password, envPass);
+    if (!envUser) {
+      return passMatches;
+    }
+    const userMatches = safeEqualStrings(normalizedInputUser, envUser.toLowerCase());
+    return userMatches && passMatches;
   }
 
   const claimed = globalThis.__hajiAdminClaimedCredential;
@@ -107,8 +146,10 @@ export function verifyLocalAdminPassword(password: string): boolean {
     return false;
   }
 
+  const userMatches = safeEqualStrings(normalizedInputUser, claimed.username);
   const candidateHash = hashPassword(password, claimed.salt);
-  return safeEqualStrings(candidateHash, claimed.hashHex);
+  const passMatches = safeEqualStrings(candidateHash, claimed.hashHex);
+  return userMatches && passMatches;
 }
 
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours

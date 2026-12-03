@@ -1,51 +1,44 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  claimFirstRunAdminPassword,
+  claimFirstRunAdminCredentials,
   extractBearerToken,
   getLocalAuthStatus,
   issueAdminBearerToken,
   verifyAdminBearerToken,
-  verifyLocalAdminPassword,
+  verifyLocalAdminCredentials,
 } from '@/lib/admin-auth';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
 export async function GET(req: NextRequest) {
-  if (isSupabaseConfigured()) {
-    return NextResponse.json({
-      mode: 'supabase',
-      needsSetup: false,
-      envConfigured: true,
-      authenticated: false,
-    });
-  }
-
   const status = getLocalAuthStatus();
   const token = extractBearerToken(req.headers.get('authorization'));
   const authenticated = verifyAdminBearerToken(token);
 
-  return NextResponse.json({
-    mode: 'local',
-    needsSetup: status.needsSetup,
-    envConfigured: status.envConfigured,
-    authenticated,
-  });
+  return NextResponse.json(
+    {
+      supabaseAvailable: isSupabaseConfigured(),
+      needsSetup: status.needsSetup,
+      envConfigured: status.envConfigured,
+      usernameRequired: status.usernameRequired,
+      authenticated,
+    },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }
 
 export async function POST(req: NextRequest) {
-  if (isSupabaseConfigured()) {
-    return NextResponse.json(
-      { error: 'Supabase Auth is active; sign in directly through Supabase Auth.' },
-      { status: 400 }
-    );
-  }
-
   try {
-    const body = (await req.json()) as { action?: string; password?: string };
+    const body = (await req.json()) as {
+      action?: string;
+      username?: string;
+      password?: string;
+    };
     const action = body.action === 'setup' ? 'setup' : 'login';
+    const username = typeof body.username === 'string' ? body.username : '';
     const password = typeof body.password === 'string' ? body.password : '';
 
     if (action === 'setup') {
-      const claim = claimFirstRunAdminPassword(password);
+      const claim = claimFirstRunAdminCredentials(username, password);
       if (!claim.ok) {
         return NextResponse.json({ error: claim.error }, { status: 400 });
       }
@@ -56,14 +49,14 @@ export async function POST(req: NextRequest) {
     const status = getLocalAuthStatus();
     if (status.needsSetup) {
       return NextResponse.json(
-        { error: 'پہلی مرتبہ ایڈمن پاس ورڈ مقرر کرنا ضروری ہے۔' },
+        { error: 'پہلی مرتبہ ایڈمن یوزر نیم اور پاس کوڈ مقرر کرنا ضروری ہے۔' },
         { status: 400 }
       );
     }
 
-    if (!verifyLocalAdminPassword(password)) {
+    if (!verifyLocalAdminCredentials(username, password)) {
       return NextResponse.json(
-        { error: 'غلط پاس ورڈ۔ براہ کرم درست پاس ورڈ درج کریں۔' },
+        { error: 'غلط یوزر نیم یا پاس کوڈ۔ براہ کرم درست اسناد درج کریں۔' },
         { status: 401 }
       );
     }

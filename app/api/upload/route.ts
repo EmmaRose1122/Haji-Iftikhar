@@ -3,7 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { extractBearerToken, verifyAdminBearerToken } from '@/lib/admin-auth';
-import { isSupabaseConfigured } from '@/lib/supabase';
+import { PORTFOLIO_STORAGE_BUCKET } from '@/lib/supabase';
+import { createAdminSupabaseClient } from '@/utils/supabase/admin';
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_MIME_TO_EXT: Record<string, string> = {
@@ -13,13 +14,6 @@ const ALLOWED_MIME_TO_EXT: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  if (isSupabaseConfigured()) {
-    return NextResponse.json(
-      { error: 'Upload directly to Supabase Storage when Supabase is configured.' },
-      { status: 400 }
-    );
-  }
-
   const token = extractBearerToken(req.headers.get('authorization'));
   if (!verifyAdminBearerToken(token)) {
     return NextResponse.json(
@@ -50,10 +44,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const safeFileName = `media-${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
+
+    const adminSupabase = createAdminSupabaseClient();
+    if (adminSupabase) {
+      const storagePath = `uploads/${safeFileName}`;
+      const { error: uploadError } = await adminSupabase.storage
+        .from(PORTFOLIO_STORAGE_BUCKET)
+        .upload(storagePath, bytes, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type,
+        });
+
+      if (!uploadError) {
+        const { data } = adminSupabase.storage
+          .from(PORTFOLIO_STORAGE_BUCKET)
+          .getPublicUrl(storagePath);
+        return NextResponse.json({ ok: true, url: data.publicUrl });
+      }
+    }
+
     const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
     await fs.mkdir(uploadsDir, { recursive: true });
 
-    const safeFileName = `media-${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
     const destinationPath = path.resolve(uploadsDir, safeFileName);
 
     // Enforce strict directory confinement
@@ -61,7 +76,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'غیر محفوظ فائل پاتھ۔' }, { status: 400 });
     }
 
-    const bytes = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(destinationPath, bytes);
 
     return NextResponse.json({

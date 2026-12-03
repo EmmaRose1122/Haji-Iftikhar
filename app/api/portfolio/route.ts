@@ -14,16 +14,9 @@ import {
   validateProfileInput,
   validateProjectInput,
 } from '@/lib/portfolio-utils';
-import { isSupabaseConfigured } from '@/lib/supabase';
+import { createAdminSupabaseClient } from '@/utils/supabase/admin';
 
-function requireLocalAdminAuth(req: NextRequest): NextResponse | null {
-  if (isSupabaseConfigured()) {
-    return NextResponse.json(
-      { error: 'Use authenticated Supabase client writes when Supabase is configured.' },
-      { status: 400 }
-    );
-  }
-
+function requireAdminBearerAuth(req: NextRequest): NextResponse | null {
   const token = extractBearerToken(req.headers.get('authorization'));
   if (!verifyAdminBearerToken(token)) {
     return NextResponse.json(
@@ -42,7 +35,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
-  const authError = requireLocalAdminAuth(req);
+  const authError = requireAdminBearerAuth(req);
   if (authError) return authError;
 
   try {
@@ -51,6 +44,28 @@ export async function PUT(req: NextRequest) {
     if (!validation.ok || !validation.data) {
       return NextResponse.json({ error: validation.error }, { status: 400 });
     }
+
+    const adminSupabase = createAdminSupabaseClient();
+    if (adminSupabase) {
+      const { data, error } = await adminSupabase
+        .from('profile_settings')
+        .upsert(
+          {
+            ...validation.data,
+            id: 'default-profile',
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'id' }
+        )
+        .select('*')
+        .single();
+
+      if (!error && data) {
+        updateLocalProfile(validation.data);
+        return NextResponse.json({ ok: true, profile: data });
+      }
+    }
+
     const updated = updateLocalProfile(validation.data);
     return NextResponse.json({ ok: true, profile: updated });
   } catch {
@@ -59,16 +74,39 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const authError = requireLocalAdminAuth(req);
+  const authError = requireAdminBearerAuth(req);
   if (authError) return authError;
 
   try {
     const body = (await req.json()) as { entity?: string; payload?: Record<string, unknown> };
+    const adminSupabase = createAdminSupabaseClient();
+
     if (body.entity === 'project') {
       const validation = validateProjectInput(body.payload ?? {});
       if (!validation.ok || !validation.data) {
         return NextResponse.json({ error: validation.error }, { status: 400 });
       }
+
+      if (adminSupabase) {
+        const { data, error } = await adminSupabase
+          .from('projects')
+          .insert({
+            title: validation.data.title,
+            description: validation.data.description,
+            category: validation.data.category,
+            metric: validation.data.metric || null,
+            location: validation.data.location || null,
+            featured: Boolean(validation.data.featured),
+            sort_order: 100,
+          })
+          .select('*')
+          .single();
+
+        if (!error && data) {
+          return NextResponse.json({ ok: true, project: data }, { status: 201 });
+        }
+      }
+
       const created = addLocalProject(validation.data);
       return NextResponse.json({ ok: true, project: created }, { status: 201 });
     }
@@ -78,6 +116,26 @@ export async function POST(req: NextRequest) {
       if (!validation.ok || !validation.data) {
         return NextResponse.json({ error: validation.error }, { status: 400 });
       }
+
+      if (adminSupabase) {
+        const { data, error } = await adminSupabase
+          .from('media_gallery')
+          .insert({
+            title: validation.data.title,
+            caption: validation.data.caption,
+            media_type: validation.data.media_type,
+            media_url: validation.data.media_url,
+            thumbnail_url: validation.data.thumbnail_url || null,
+            category: validation.data.category,
+          })
+          .select('*')
+          .single();
+
+        if (!error && data) {
+          return NextResponse.json({ ok: true, media: data }, { status: 201 });
+        }
+      }
+
       const created = addLocalMedia(validation.data);
       return NextResponse.json({ ok: true, media: created }, { status: 201 });
     }
@@ -89,7 +147,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const authError = requireLocalAdminAuth(req);
+  const authError = requireAdminBearerAuth(req);
   if (authError) return authError;
 
   try {
@@ -104,6 +162,29 @@ export async function PATCH(req: NextRequest) {
       if (!validation.ok || !validation.data) {
         return NextResponse.json({ error: validation.error }, { status: 400 });
       }
+
+      const adminSupabase = createAdminSupabaseClient();
+      if (adminSupabase) {
+        const { data, error } = await adminSupabase
+          .from('projects')
+          .update({
+            title: validation.data.title,
+            description: validation.data.description,
+            category: validation.data.category,
+            metric: validation.data.metric || null,
+            location: validation.data.location || null,
+            featured: Boolean(validation.data.featured),
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', body.id)
+          .select('*')
+          .single();
+
+        if (!error && data) {
+          return NextResponse.json({ ok: true, project: data });
+        }
+      }
+
       const updated = updateLocalProject(body.id, validation.data);
       if (!updated) {
         return NextResponse.json({ error: 'منصوبہ نہیں ملا۔' }, { status: 404 });
@@ -118,7 +199,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const authError = requireLocalAdminAuth(req);
+  const authError = requireAdminBearerAuth(req);
   if (authError) return authError;
 
   const { searchParams } = new URL(req.url);
@@ -129,7 +210,15 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: 'شناختی نمبر (ID) درکار ہے۔' }, { status: 400 });
   }
 
+  const adminSupabase = createAdminSupabaseClient();
+
   if (entity === 'project') {
+    if (adminSupabase) {
+      const { error } = await adminSupabase.from('projects').delete().eq('id', id);
+      if (!error) {
+        return NextResponse.json({ ok: true });
+      }
+    }
     const removed = deleteLocalProject(id);
     if (!removed) {
       return NextResponse.json({ error: 'منصوبہ موجود نہیں ہے۔' }, { status: 404 });
@@ -138,6 +227,12 @@ export async function DELETE(req: NextRequest) {
   }
 
   if (entity === 'media') {
+    if (adminSupabase) {
+      const { error } = await adminSupabase.from('media_gallery').delete().eq('id', id);
+      if (!error) {
+        return NextResponse.json({ ok: true });
+      }
+    }
     const removed = deleteLocalMedia(id);
     if (!removed) {
       return NextResponse.json({ error: 'میڈیا آئٹم موجود نہیں ہے۔' }, { status: 404 });

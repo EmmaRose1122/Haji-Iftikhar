@@ -1,4 +1,5 @@
 import {
+  INITIAL_BUSINESS_VENTURES,
   INITIAL_IMPACT_STATS,
   INITIAL_MEDIA_GALLERY,
   INITIAL_PROFILE,
@@ -39,6 +40,7 @@ export function getLocalPortfolioBundle(): PortfolioBundle {
   return {
     profile: { ...store.profile },
     stats: INITIAL_IMPACT_STATS,
+    businessVentures: INITIAL_BUSINESS_VENTURES,
     projects: [...store.projects].sort((a, b) => a.sort_order - b.sort_order),
     waterMajorProjects: WATER_MAJOR_PROJECTS,
     waterVillages: WATER_VILLAGES,

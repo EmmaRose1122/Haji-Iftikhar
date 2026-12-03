@@ -1,14 +1,18 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient as createCoreClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient as createBrowserSupabaseClient } from '@/utils/supabase/client';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
+const supabasePublicKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+  '';
 
 export const PORTFOLIO_STORAGE_BUCKET = 'portfolio-media';
 
 export function isSupabaseConfigured(): boolean {
   return (
     Boolean(supabaseUrl) &&
-    Boolean(supabaseAnonKey) &&
+    Boolean(supabasePublicKey) &&
     supabaseUrl.startsWith('https://') &&
     !supabaseUrl.includes('your-project-id')
   );
@@ -20,15 +24,18 @@ export function getSupabaseClient(): SupabaseClient | null {
   if (!isSupabaseConfigured()) {
     return null;
   }
-  if (!cachedClient) {
-    cachedClient = createClient(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-      },
-    });
+  if (typeof window !== 'undefined') {
+    if (!cachedClient) {
+      cachedClient = createBrowserSupabaseClient();
+    }
+    return cachedClient;
   }
-  return cachedClient;
+  return createCoreClient(supabaseUrl, supabasePublicKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  });
 }
 
 /**

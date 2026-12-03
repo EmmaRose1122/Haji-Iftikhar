@@ -45,10 +45,10 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
     <span
       ref={ref}
       dir="ltr"
-      className="font-latin tabular-nums text-3xl sm:text-4xl font-bold tracking-tight text-[#064E3B] inline-block"
+      className="font-latin tabular-nums text-3xl sm:text-4xl font-bold tracking-tight text-[#0F1E2E] inline-block"
     >
       {displayValue.toLocaleString('en-US')}
-      <span className="text-[#B8860B]">{suffix}</span>
+      <span className="text-[#9A7B3E]">{suffix}</span>
     </span>
   );
 }
@@ -57,7 +57,7 @@ export default function ImpactCounters({ stats }: ImpactCountersProps) {
   return (
     <section
       aria-label="فلاحی خدمات کے نمایاں اعداد و شمار"
-      className="bg-white border-b border-[#064E3B]/10"
+      className="bg-white border-b border-[#E6E0D6]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
@@ -68,13 +68,13 @@ export default function ImpactCounters({ stats }: ImpactCountersProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="flex flex-col items-start text-right pt-2 border-t border-[#D4AF37]/40"
+              className="flex flex-col items-start text-right pt-3 border-t border-[#9A7B3E]/45"
             >
               <AnimatedNumber target={stat.value} suffix={stat.suffix} />
-              <p className="mt-2 text-sm sm:text-[15px] font-semibold text-[#1A2421] leading-[2.1]">
+              <p className="mt-2 text-sm sm:text-[15px] font-semibold text-[#1A2530] leading-[2.1]">
                 {stat.label}
               </p>
-              <p className="mt-1 text-xs text-[#556660] leading-[2]">
+              <p className="mt-1 text-xs text-[#5C6773] leading-[2]">
                 {stat.detail}
               </p>
             </motion.div>

@@ -237,17 +237,17 @@ export default function MediaManager({
       {/* Add Photo or Video Form */}
       <form
         onSubmit={handleAddItem}
-        className="bg-white rounded-2xl border border-[#064E3B]/12 shadow-sm p-6 space-y-5"
+        className="bg-white rounded-2xl border border-[#0F1E2E]/12 shadow-sm p-6 space-y-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#064E3B]/10 pb-3">
-          <h2 className="text-lg font-bold text-[#064E3B] leading-[2]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0F1E2E]/10 pb-3">
+          <h2 className="text-lg font-bold text-[#0F1E2E] leading-[2]">
             گیلری میں تصویر یا ویڈیو شامل کریں{' '}
-            <span className="font-latin text-xs font-normal text-[#556660]">
+            <span className="font-latin text-xs font-normal text-[#5C6773]">
               (Upload Photo / Add Video)
             </span>
           </h2>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-white border border-[#064E3B]/15 rounded-xl">
+          <div className="inline-flex items-center gap-1 p-1 bg-white border border-[#0F1E2E]/15 rounded-xl">
             <button
               type="button"
               onClick={() => {
@@ -256,8 +256,8 @@ export default function MediaManager({
               }}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors leading-[2] ${
                 mediaType === 'photo'
-                  ? 'bg-[#064E3B] text-white'
-                  : 'text-[#2C3B36] hover:text-[#064E3B]'
+                  ? 'bg-[#0F1E2E] text-white'
+                  : 'text-[#2C3B36] hover:text-[#0F1E2E]'
               }`}
             >
               <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -271,8 +271,8 @@ export default function MediaManager({
               }}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors leading-[2] ${
                 mediaType === 'video'
-                  ? 'bg-[#064E3B] text-white'
-                  : 'text-[#2C3B36] hover:text-[#064E3B]'
+                  ? 'bg-[#0F1E2E] text-white'
+                  : 'text-[#2C3B36] hover:text-[#0F1E2E]'
               }`}
             >
               <Film className="w-3.5 h-3.5" aria-hidden="true" />
@@ -285,9 +285,9 @@ export default function MediaManager({
           <div>
             <label
               htmlFor="media-title"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
-              عنوان <span className="font-latin text-xs text-[#6A7B75]">(Title)</span>
+              عنوان <span className="font-latin text-xs text-[#647280]">(Title)</span>
             </label>
             <input
               id="media-title"
@@ -296,22 +296,22 @@ export default function MediaManager({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="مثال: سولر ٹیوب ویل افتتاح"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             />
           </div>
 
           <div>
             <label
               htmlFor="media-category"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
-              شعبہ <span className="font-latin text-xs text-[#6A7B75]">(Category)</span>
+              شعبہ <span className="font-latin text-xs text-[#647280]">(Category)</span>
             </label>
             <select
               id="media-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as ProjectCategory)}
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             >
               {ALLOWED_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -325,9 +325,9 @@ export default function MediaManager({
         <div>
           <label
             htmlFor="media-caption"
-            className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
           >
-            اردو کیپشن <span className="font-latin text-xs text-[#6A7B75]">(Caption)</span>
+            اردو کیپشن <span className="font-latin text-xs text-[#647280]">(Caption)</span>
           </label>
           <input
             id="media-caption"
@@ -335,19 +335,19 @@ export default function MediaManager({
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder="تصویر یا ویڈیو کے بارے میں مختصر تفصیل..."
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
           />
         </div>
 
         {mediaType === 'photo' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
             <div>
-              <label className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]">
+              <label className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]">
                 تصاویر اپلوڈ کریں{' '}
-                <span className="font-latin text-xs text-[#6A7B75]">(Single or Multiple)</span>
+                <span className="font-latin text-xs text-[#647280]">(Single or Multiple)</span>
               </label>
-              <label className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-dashed border-[#064E3B]/35 hover:border-[#D4AF37] text-sm font-medium text-[#064E3B] cursor-pointer transition-colors leading-[2]">
-                <Upload className="w-4 h-4 text-[#B8860B]" aria-hidden="true" />
+              <label className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-dashed border-[#0F1E2E]/35 hover:border-[#9A7B3E] text-sm font-medium text-[#0F1E2E] cursor-pointer transition-colors leading-[2]">
+                <Upload className="w-4 h-4 text-[#7D612C]" aria-hidden="true" />
                 <span>
                   {uploading ? 'تصاویر اپلوڈ ہو رہی ہیں...' : 'فائل منتخب کریں (JPG / PNG / WEBP)'}
                 </span>
@@ -365,10 +365,10 @@ export default function MediaManager({
             <div>
               <label
                 htmlFor="media-photo-url"
-                className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+                className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
               >
                 یا تصویر کا لنک{' '}
-                <span className="font-latin text-xs text-[#6A7B75]">(Image URL)</span>
+                <span className="font-latin text-xs text-[#647280]">(Image URL)</span>
               </label>
               <input
                 id="media-photo-url"
@@ -378,7 +378,7 @@ export default function MediaManager({
                 value={mediaUrl}
                 onChange={(e) => setMediaUrl(e.target.value)}
                 placeholder="/images/mosque-dijkot.jpg"
-                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm text-left"
+                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm text-left"
               />
             </div>
           </div>
@@ -387,10 +387,10 @@ export default function MediaManager({
             <div>
               <label
                 htmlFor="media-video-url"
-                className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+                className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
               >
                 YouTube یا MP4 ویڈیو لنک{' '}
-                <span className="font-latin text-xs text-[#6A7B75]">(Video URL)</span>
+                <span className="font-latin text-xs text-[#647280]">(Video URL)</span>
               </label>
               <input
                 id="media-video-url"
@@ -400,17 +400,17 @@ export default function MediaManager({
                 value={mediaUrl}
                 onChange={(e) => setMediaUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm text-left"
+                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm text-left"
               />
             </div>
 
             <div>
               <label
                 htmlFor="media-thumb-url"
-                className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+                className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
               >
                 تھمب نیل لنک (اختیاری){' '}
-                <span className="font-latin text-xs text-[#6A7B75]">(Optional Thumbnail)</span>
+                <span className="font-latin text-xs text-[#647280]">(Optional Thumbnail)</span>
               </label>
               <input
                 id="media-thumb-url"
@@ -419,7 +419,7 @@ export default function MediaManager({
                 value={thumbnailUrl}
                 onChange={(e) => setThumbnailUrl(e.target.value)}
                 placeholder="/images/solar-tubewell.jpg"
-                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm text-left"
+                className="font-latin w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm text-left"
               />
             </div>
           </div>
@@ -429,9 +429,9 @@ export default function MediaManager({
           <button
             type="submit"
             disabled={busy || uploading}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#047857] disabled:opacity-60 text-white font-semibold text-sm transition-colors leading-[2]"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F1E2E] hover:bg-[#172B40] disabled:opacity-60 text-white font-semibold text-sm transition-colors leading-[2]"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+            <Plus className="w-4 h-4 text-[#9A7B3E]" aria-hidden="true" />
             <span>
               {busy ? 'شامل ہو رہا ہے...' : 'گیلری میں شامل کریں (Add to Gallery)'}
             </span>
@@ -441,9 +441,9 @@ export default function MediaManager({
 
       {/* Existing Media Items */}
       <div>
-        <h3 className="text-lg font-bold text-[#064E3B] leading-[2] mb-4">
+        <h3 className="text-lg font-bold text-[#0F1E2E] leading-[2] mb-4">
           موجودہ میڈیا آئٹمز{' '}
-          <span className="font-latin tabular-nums text-sm font-semibold text-[#B8860B]">
+          <span className="font-latin tabular-nums text-sm font-semibold text-[#7D612C]">
             ({items.length})
           </span>
         </h3>
@@ -457,10 +457,10 @@ export default function MediaManager({
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl border border-[#064E3B]/12 overflow-hidden flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#0F1E2E]/12 overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full bg-[#042F25]">
+                  <div className="relative aspect-[16/10] w-full bg-[#0F1E2E]">
                     <SafeImage
                       src={thumb}
                       alt={item.title}
@@ -469,11 +469,11 @@ export default function MediaManager({
                     />
                   </div>
                   <div className="p-4">
-                    <p className="text-xs font-semibold text-[#B8860B] leading-[2]">
+                    <p className="text-xs font-semibold text-[#7D612C] leading-[2]">
                       {item.media_type === 'video' ? 'ویڈیو' : 'تصویر'} ·{' '}
                       {PROJECT_CATEGORY_META[item.category]?.labelUr}
                     </p>
-                    <p className="text-base font-bold text-[#064E3B] leading-[2.1]">
+                    <p className="text-base font-bold text-[#0F1E2E] leading-[2.1]">
                       {item.title}
                     </p>
                     {item.caption && (
@@ -484,7 +484,7 @@ export default function MediaManager({
                   </div>
                 </div>
 
-                <div className="px-4 pb-4 pt-2 border-t border-[#064E3B]/8 flex justify-end">
+                <div className="px-4 pb-4 pt-2 border-t border-[#0F1E2E]/8 flex justify-end">
                   <button
                     type="button"
                     disabled={busy}

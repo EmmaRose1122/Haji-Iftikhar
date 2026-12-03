@@ -159,19 +159,19 @@ export default function ProfileEditor({
       {/* Portrait & About Photos */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Main Hero Portrait */}
-        <div className="bg-[#FAF8F5] rounded-2xl border border-[#064E3B]/12 p-5">
-          <p className="text-sm font-bold text-[#064E3B] leading-[2] mb-1">
+        <div className="bg-[#FBF9F5] rounded-2xl border border-[#0F1E2E]/12 p-5">
+          <p className="text-sm font-bold text-[#0F1E2E] leading-[2] mb-1">
             مرکزی پورٹریٹ تصویر{' '}
-            <span className="font-latin text-xs font-normal text-[#556660]">
+            <span className="font-latin text-xs font-normal text-[#5C6773]">
               (Hero Portrait)
             </span>
           </p>
-          <p className="text-xs text-[#556660] leading-[2] mb-4">
+          <p className="text-xs text-[#5C6773] leading-[2] mb-4">
             JPG, PNG یا WEBP (زیادہ سے زیادہ 5MB)
           </p>
 
           <div className="flex items-center gap-5">
-            <div className="relative w-24 h-32 rounded-t-[3rem] rounded-b-lg overflow-hidden border border-[#D4AF37]/60 bg-[#042F25] shrink-0">
+            <div className="relative w-24 h-32 rounded-t-[3rem] rounded-b-lg overflow-hidden border border-[#9A7B3E]/60 bg-[#0F1E2E] shrink-0">
               <SafeImage
                 src={form.profile_image_url}
                 alt="پروفائل پیش منظر"
@@ -181,8 +181,8 @@ export default function ProfileEditor({
             </div>
 
             <div className="flex-1 space-y-2.5">
-              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#064E3B]/20 hover:border-[#D4AF37] text-sm font-medium text-[#064E3B] cursor-pointer transition-colors leading-[2]">
-                <Upload className="w-4 h-4 text-[#B8860B]" aria-hidden="true" />
+              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#0F1E2E]/20 hover:border-[#9A7B3E] text-sm font-medium text-[#0F1E2E] cursor-pointer transition-colors leading-[2]">
+                <Upload className="w-4 h-4 text-[#7D612C]" aria-hidden="true" />
                 <span>
                   {uploadingSlot === 'profile' ? 'اپلوڈ ہو رہا ہے...' : 'نئی تصویر منتخب کریں'}
                 </span>
@@ -203,26 +203,26 @@ export default function ProfileEditor({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, profile_image_url: e.target.value }))
                 }
-                className="font-latin w-full px-3 py-2 rounded-lg border border-[#064E3B]/15 bg-white text-xs text-left"
+                className="font-latin w-full px-3 py-2 rounded-lg border border-[#0F1E2E]/15 bg-white text-xs text-left"
               />
             </div>
           </div>
         </div>
 
         {/* About Section Photo */}
-        <div className="bg-[#FAF8F5] rounded-2xl border border-[#064E3B]/12 p-5">
-          <p className="text-sm font-bold text-[#064E3B] leading-[2] mb-1">
+        <div className="bg-[#FBF9F5] rounded-2xl border border-[#0F1E2E]/12 p-5">
+          <p className="text-sm font-bold text-[#0F1E2E] leading-[2] mb-1">
             تعارف سیکشن تصویر{' '}
-            <span className="font-latin text-xs font-normal text-[#556660]">
+            <span className="font-latin text-xs font-normal text-[#5C6773]">
               (About Photo)
             </span>
           </p>
-          <p className="text-xs text-[#556660] leading-[2] mb-4">
+          <p className="text-xs text-[#5C6773] leading-[2] mb-4">
             تعارف سیکشن میں نمایاں ہونے والی تصویر
           </p>
 
           <div className="flex items-center gap-5">
-            <div className="relative w-32 h-24 rounded-xl overflow-hidden border border-[#064E3B]/20 bg-[#042F25] shrink-0">
+            <div className="relative w-32 h-24 rounded-xl overflow-hidden border border-[#0F1E2E]/20 bg-[#0F1E2E] shrink-0">
               <SafeImage
                 src={form.about_image_url}
                 alt="تعارف پیش منظر"
@@ -232,8 +232,8 @@ export default function ProfileEditor({
             </div>
 
             <div className="flex-1 space-y-2.5">
-              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#064E3B]/20 hover:border-[#D4AF37] text-sm font-medium text-[#064E3B] cursor-pointer transition-colors leading-[2]">
-                <Upload className="w-4 h-4 text-[#B8860B]" aria-hidden="true" />
+              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#0F1E2E]/20 hover:border-[#9A7B3E] text-sm font-medium text-[#0F1E2E] cursor-pointer transition-colors leading-[2]">
+                <Upload className="w-4 h-4 text-[#7D612C]" aria-hidden="true" />
                 <span>
                   {uploadingSlot === 'about' ? 'اپلوڈ ہو رہا ہے...' : 'تصویر تبدیل کریں'}
                 </span>
@@ -254,7 +254,7 @@ export default function ProfileEditor({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, about_image_url: e.target.value }))
                 }
-                className="font-latin w-full px-3 py-2 rounded-lg border border-[#064E3B]/15 bg-white text-xs text-left"
+                className="font-latin w-full px-3 py-2 rounded-lg border border-[#0F1E2E]/15 bg-white text-xs text-left"
               />
             </div>
           </div>
@@ -266,9 +266,9 @@ export default function ProfileEditor({
         <div>
           <label
             htmlFor="profile-full-name"
-            className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
           >
-            مکمل نام <span className="font-latin text-xs text-[#6A7B75]">(Full Name)</span>
+            مکمل نام <span className="font-latin text-xs text-[#647280]">(Full Name)</span>
           </label>
           <input
             id="profile-full-name"
@@ -276,17 +276,17 @@ export default function ProfileEditor({
             required
             value={form.full_name}
             onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))}
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2]"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-subtitle"
-            className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
           >
             عہدہ / ذیلی عنوان{' '}
-            <span className="font-latin text-xs text-[#6A7B75]">(Subtitle)</span>
+            <span className="font-latin text-xs text-[#647280]">(Subtitle)</span>
           </label>
           <input
             id="profile-subtitle"
@@ -294,40 +294,40 @@ export default function ProfileEditor({
             required
             value={form.subtitle}
             onChange={(e) => setForm((prev) => ({ ...prev, subtitle: e.target.value }))}
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2]"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-badge"
-            className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
           >
-            مشن سطر <span className="font-latin text-xs text-[#6A7B75]">(Hero Kicker)</span>
+            مشن سطر <span className="font-latin text-xs text-[#647280]">(Hero Kicker)</span>
           </label>
           <input
             id="profile-badge"
             type="text"
             value={form.badge_text}
             onChange={(e) => setForm((prev) => ({ ...prev, badge_text: e.target.value }))}
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2]"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-bio-heading"
-            className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
           >
             تعارف کی سرخی{' '}
-            <span className="font-latin text-xs text-[#6A7B75]">(Bio Heading)</span>
+            <span className="font-latin text-xs text-[#647280]">(Bio Heading)</span>
           </label>
           <input
             id="profile-bio-heading"
             type="text"
             value={form.bio_heading}
             onChange={(e) => setForm((prev) => ({ ...prev, bio_heading: e.target.value }))}
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2]"
           />
         </div>
       </div>
@@ -335,25 +335,25 @@ export default function ProfileEditor({
       <div>
         <label
           htmlFor="profile-tagline"
-          className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+          className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
         >
-          ہیرو پیغام <span className="font-latin text-xs text-[#6A7B75]">(Hero Tagline)</span>
+          ہیرو پیغام <span className="font-latin text-xs text-[#647280]">(Hero Tagline)</span>
         </label>
         <textarea
           id="profile-tagline"
           rows={2}
           value={form.tagline}
           onChange={(e) => setForm((prev) => ({ ...prev, tagline: e.target.value }))}
-          className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2.2]"
+          className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2.2]"
         />
       </div>
 
       <div>
         <label
           htmlFor="profile-bio-body"
-          className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+          className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
         >
-          تفصیلی تعارف <span className="font-latin text-xs text-[#6A7B75]">(Biography Text)</span>
+          تفصیلی تعارف <span className="font-latin text-xs text-[#647280]">(Biography Text)</span>
         </label>
         <textarea
           id="profile-bio-body"
@@ -361,24 +361,24 @@ export default function ProfileEditor({
           required
           value={form.bio_body}
           onChange={(e) => setForm((prev) => ({ ...prev, bio_body: e.target.value }))}
-          className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2.3]"
+          className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2.3]"
         />
       </div>
 
       <div>
         <label
           htmlFor="profile-bio-highlight"
-          className="block text-sm font-semibold text-[#1A2421] mb-1.5 leading-[2]"
+          className="block text-sm font-semibold text-[#1A2530] mb-1.5 leading-[2]"
         >
           نمایاں اقتباس{' '}
-          <span className="font-latin text-xs text-[#6A7B75]">(Mission Highlight)</span>
+          <span className="font-latin text-xs text-[#647280]">(Mission Highlight)</span>
         </label>
         <textarea
           id="profile-bio-highlight"
           rows={2}
           value={form.bio_highlight}
           onChange={(e) => setForm((prev) => ({ ...prev, bio_highlight: e.target.value }))}
-          className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-base leading-[2.2]"
+          className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-base leading-[2.2]"
         />
       </div>
 
@@ -386,9 +386,9 @@ export default function ProfileEditor({
         <button
           type="submit"
           disabled={saving || uploadingSlot !== null}
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#064E3B] hover:bg-[#047857] disabled:opacity-60 text-white font-semibold text-base transition-colors leading-[2]"
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#0F1E2E] hover:bg-[#172B40] disabled:opacity-60 text-white font-semibold text-base transition-colors leading-[2]"
         >
-          <Save className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+          <Save className="w-4 h-4 text-[#9A7B3E]" aria-hidden="true" />
           <span>{saving ? 'محفوظ ہو رہا ہے...' : 'پروفائل محفوظ کریں (Save Profile)'}</span>
         </button>
       </div>

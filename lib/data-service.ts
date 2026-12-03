@@ -1,13 +1,12 @@
 import {
+  INITIAL_BUSINESS_VENTURES,
   INITIAL_IMPACT_STATS,
-  INITIAL_MEDIA_GALLERY,
-  INITIAL_PROFILE,
-  INITIAL_PROJECTS,
   WATER_MAJOR_PROJECTS,
   WATER_VILLAGES,
 } from '@/data/initialData';
 import { getLocalPortfolioBundle } from '@/lib/local-store';
-import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
+import { isSupabaseConfigured } from '@/lib/supabase';
+import { createServerSupabaseClient } from '@/utils/supabase/server';
 import type {
   MediaGalleryItem,
   PortfolioBundle,
@@ -16,7 +15,7 @@ import type {
 } from '@/types/portfolio';
 
 /**
- * Fetches live portfolio data from Supabase when configured;
+ * Fetches live portfolio data from Supabase via SSR client when configured;
  * otherwise seamlessly falls back to the seeded local store.
  */
 export async function getPortfolioData(): Promise<PortfolioBundle> {
@@ -24,10 +23,12 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
     return getLocalPortfolioBundle();
   }
 
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   if (!supabase) {
     return getLocalPortfolioBundle();
   }
+
+  const localFallback = getLocalPortfolioBundle();
 
   try {
     const [profileRes, projectsRes, mediaRes] = await Promise.all([
@@ -46,21 +47,22 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
     const profile: ProfileSettings =
       profileRes.data && !profileRes.error
         ? (profileRes.data as ProfileSettings)
-        : INITIAL_PROFILE;
+        : localFallback.profile;
 
     const projects: WelfareProject[] =
       projectsRes.data && !projectsRes.error && projectsRes.data.length > 0
         ? (projectsRes.data as WelfareProject[])
-        : INITIAL_PROJECTS;
+        : localFallback.projects;
 
     const media: MediaGalleryItem[] =
       mediaRes.data && !mediaRes.error && mediaRes.data.length > 0
         ? (mediaRes.data as MediaGalleryItem[])
-        : INITIAL_MEDIA_GALLERY;
+        : localFallback.media;
 
     return {
       profile,
       stats: INITIAL_IMPACT_STATS,
+      businessVentures: INITIAL_BUSINESS_VENTURES,
       projects,
       waterMajorProjects: WATER_MAJOR_PROJECTS,
       waterVillages: WATER_VILLAGES,
@@ -68,7 +70,7 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
       source: 'supabase',
     };
   } catch (error) {
-    console.error('Supabase fetch failed; falling back to initial seed data:', error);
-    return getLocalPortfolioBundle();
+    console.error('Supabase fetch failed; falling back to local portfolio store:', error);
+    return localFallback;
   }
 }

@@ -30,10 +30,12 @@ type AdminTab = 'profile' | 'projects' | 'media';
 export default function AdminDashboardClient({
   initialData,
 }: AdminDashboardClientProps) {
-  const supabaseMode = isSupabaseConfigured();
+  const supabaseAvailable = isSupabaseConfigured();
   const [authChecked, setAuthChecked] = useState(false);
   const [needsSetup, setNeedsSetup] = useState(false);
+  const [usernameRequired, setUsernameRequired] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [authMode, setAuthMode] = useState<'local' | 'supabase'>('local');
   const [authToken, setAuthToken] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('profile');
@@ -45,23 +47,28 @@ export default function AdminDashboardClient({
     let active = true;
 
     async function checkAuth() {
-      if (supabaseMode) {
+      if (supabaseAvailable) {
         const supabase = getSupabaseClient();
         if (supabase) {
-          const { data } = await supabase.auth.getSession();
-          if (active) {
-            setAuthenticated(Boolean(data.session));
+          const { data } = await supabase.auth.getUser();
+          if (active && data.user) {
+            setAuthMode('supabase');
+            setAuthenticated(true);
             setAuthChecked(true);
+            return;
           }
-          return;
         }
       }
 
       try {
         const res = await fetch('/api/admin/auth', { cache: 'no-store' });
-        const status = (await res.json()) as { needsSetup?: boolean };
+        const status = (await res.json()) as {
+          needsSetup?: boolean;
+          usernameRequired?: boolean;
+        };
         if (active) {
           setNeedsSetup(Boolean(status.needsSetup));
+          setUsernameRequired(status.usernameRequired !== false);
           setAuthenticated(false);
           setAuthChecked(true);
         }
@@ -76,10 +83,10 @@ export default function AdminDashboardClient({
     return () => {
       active = false;
     };
-  }, [supabaseMode]);
+  }, [supabaseAvailable]);
 
   const handleSignOut = async () => {
-    if (supabaseMode) {
+    if (authMode === 'supabase') {
       const supabase = getSupabaseClient();
       if (supabase) {
         await supabase.auth.signOut();
@@ -91,8 +98,8 @@ export default function AdminDashboardClient({
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center p-6">
-        <p className="text-base text-[#064E3B] leading-[2.2]">
+      <div className="min-h-screen bg-[#FBF9F5] flex items-center justify-center p-6">
+        <p className="text-base text-[#0F1E2E] leading-[2.2]">
           ایڈمن پینل لوڈ ہو رہا ہے...
         </p>
       </div>
@@ -102,9 +109,11 @@ export default function AdminDashboardClient({
   if (!authenticated) {
     return (
       <AdminAuthGate
-        mode={supabaseMode ? 'supabase' : 'local'}
+        supabaseAvailable={supabaseAvailable}
         needsSetup={needsSetup}
-        onAuthenticated={(token) => {
+        usernameRequired={usernameRequired}
+        onAuthenticated={({ mode, token }) => {
+          setAuthMode(mode);
           setAuthToken(token);
           setNeedsSetup(false);
           setAuthenticated(true);
@@ -143,19 +152,19 @@ export default function AdminDashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[#FBF9F5] flex flex-col">
       {/* Executive Admin Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#042F25] text-[#FAF8F5] border-b border-[#D4AF37]/25">
+      <header className="sticky top-0 z-30 bg-[#0F1E2E] text-[#FBF9F5] border-b border-[#D4BA7A]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-4 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-[#E8D595] hover:text-white transition-colors whitespace-nowrap shrink-0 leading-[2]"
+              className="inline-flex items-center gap-2 text-sm text-[#D4BA7A] hover:text-white transition-colors whitespace-nowrap shrink-0 leading-[2]"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
               <span>ویب سائٹ دیکھیں</span>
             </Link>
-            <span aria-hidden="true" className="text-[#D4AF37]/30">
+            <span aria-hidden="true" className="text-[#D4BA7A]/30">
               |
             </span>
             <h1 className="text-base sm:text-lg font-bold text-white truncate leading-[2]">
@@ -166,9 +175,9 @@ export default function AdminDashboardClient({
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#D4AF37]/35 text-xs sm:text-sm text-[#FAF8F5] hover:bg-[#064E3B] transition-colors whitespace-nowrap shrink-0 leading-[2]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#D4BA7A]/35 text-xs sm:text-sm text-[#FBF9F5] hover:bg-[#0F1E2E] transition-colors whitespace-nowrap shrink-0 leading-[2]"
           >
-            <LogOut className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+            <LogOut className="w-4 h-4 text-[#D4BA7A]" aria-hidden="true" />
             <span>لاگ آؤٹ</span>
           </button>
         </div>
@@ -179,7 +188,7 @@ export default function AdminDashboardClient({
         <div
           role="tablist"
           aria-label="ایڈمن پینل سیکشنز"
-          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F3EFE7] border border-[#064E3B]/12 rounded-xl mb-8"
+          className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F3EFE8] border border-[#0F1E2E]/12 rounded-xl mb-8"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -193,18 +202,18 @@ export default function AdminDashboardClient({
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 leading-[2] ${
                   isActive
-                    ? 'bg-[#064E3B] text-white shadow-sm'
-                    : 'text-[#2C3B36] hover:text-[#064E3B]'
+                    ? 'bg-[#0F1E2E] text-white shadow-sm'
+                    : 'text-[#2C3B36] hover:text-[#0F1E2E]'
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${isActive ? 'text-[#D4AF37]' : 'text-[#556660]'}`}
+                  className={`w-4 h-4 ${isActive ? 'text-[#D4BA7A]' : 'text-[#556660]'}`}
                   aria-hidden="true"
                 />
                 <span>{tab.labelUr}</span>
                 <span
                   className={`font-latin text-xs font-normal ${
-                    isActive ? 'text-[#E8D595]' : 'text-[#6A7B75]'
+                    isActive ? 'text-[#D4BA7A]' : 'text-[#647280]'
                   }`}
                 >
                   ({tab.labelEn}
@@ -218,10 +227,10 @@ export default function AdminDashboardClient({
         {/* Active Panel Container */}
         <div>
           {activeTab === 'profile' && (
-            <div className="bg-white rounded-2xl border border-[#064E3B]/12 shadow-sm p-6 sm:p-8">
+            <div className="bg-white rounded-2xl border border-[#0F1E2E]/12 shadow-sm p-6 sm:p-8">
               <ProfileEditor
                 profile={profile}
-                mode={supabaseMode ? 'supabase' : 'local'}
+                mode={authMode}
                 authToken={authToken}
                 onUpdated={setProfile}
               />
@@ -231,7 +240,7 @@ export default function AdminDashboardClient({
           {activeTab === 'projects' && (
             <ProjectsManager
               projects={projects}
-              mode={supabaseMode ? 'supabase' : 'local'}
+              mode={authMode}
               authToken={authToken}
               onChange={setProjects}
             />
@@ -240,7 +249,7 @@ export default function AdminDashboardClient({
           {activeTab === 'media' && (
             <MediaManager
               items={media}
-              mode={supabaseMode ? 'supabase' : 'local'}
+              mode={authMode}
               authToken={authToken}
               onChange={setMedia}
             />

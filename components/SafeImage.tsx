@@ -34,10 +34,10 @@ export default function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#064E3B] via-[#043C2E] to-[#042F25] text-[#FAF8F5] p-6 text-center"
+        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F1E2E] via-[#16293E] to-[#09131D] text-[#FBF9F5] p-6 text-center"
       >
-        <ImageOff className="w-8 h-8 text-[#D4AF37] mb-3 opacity-80" aria-hidden="true" />
-        <p className="text-sm leading-[2.2] text-[#FAF8F5]/90 max-w-xs">
+        <ImageOff className="w-8 h-8 text-[#D4BA7A] mb-3 opacity-80" aria-hidden="true" />
+        <p className="text-sm leading-[2.2] text-[#FBF9F5]/90 max-w-xs">
           {fallbackTitle || alt}
         </p>
       </div>

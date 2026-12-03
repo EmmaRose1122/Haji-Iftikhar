@@ -31,6 +31,24 @@ export interface ImpactStat {
   detail: string;
 }
 
+export type BusinessIconKey =
+  | 'import'
+  | 'customs'
+  | 'shipping'
+  | 'education'
+  | 'hajj'
+  | 'realestate';
+
+export interface BusinessVenture {
+  id: string;
+  index: string;
+  title: string;
+  sector: string;
+  description: string;
+  scope: string;
+  iconKey: BusinessIconKey;
+}
+
 export interface WelfareProject {
   id: string;
   title: string;
@@ -71,6 +89,7 @@ export interface MediaGalleryItem {
 export interface PortfolioBundle {
   profile: ProfileSettings;
   stats: ImpactStat[];
+  businessVentures: BusinessVenture[];
   projects: WelfareProject[];
   waterMajorProjects: WaterMajorProject[];
   waterVillages: WaterVillage[];

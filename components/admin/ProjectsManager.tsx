@@ -240,12 +240,12 @@ export default function ProjectsManager({
       {/* Add / Edit Project Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-2xl border border-[#064E3B]/12 shadow-sm p-6 space-y-5"
+        className="bg-white rounded-2xl border border-[#0F1E2E]/12 shadow-sm p-6 space-y-5"
       >
-        <div className="flex items-center justify-between border-b border-[#064E3B]/10 pb-3">
-          <h2 className="text-lg font-bold text-[#064E3B] leading-[2]">
+        <div className="flex items-center justify-between border-b border-[#0F1E2E]/10 pb-3">
+          <h2 className="text-lg font-bold text-[#0F1E2E] leading-[2]">
             {editingId ? 'منصوبہ ترمیم کریں' : 'نیا فلاحی منصوبہ شامل کریں'}{' '}
-            <span className="font-latin text-xs font-normal text-[#556660]">
+            <span className="font-latin text-xs font-normal text-[#5C6773]">
               ({editingId ? 'Edit Project' : 'Add New Project'})
             </span>
           </h2>
@@ -253,7 +253,7 @@ export default function ProjectsManager({
             <button
               type="button"
               onClick={cancelEdit}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#556660] hover:text-[#064E3B]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#5C6773] hover:text-[#0F1E2E]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
               <span>منسوخ</span>
@@ -265,9 +265,9 @@ export default function ProjectsManager({
           <div>
             <label
               htmlFor="project-title"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
-              منصوبے کا عنوان <span className="font-latin text-xs text-[#6A7B75]">(Title)</span>
+              منصوبے کا عنوان <span className="font-latin text-xs text-[#647280]">(Title)</span>
             </label>
             <input
               id="project-title"
@@ -276,17 +276,17 @@ export default function ProjectsManager({
               value={form.title}
               onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
               placeholder="مثال: نیا واٹر فلٹریشن پلانٹ"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             />
           </div>
 
           <div>
             <label
               htmlFor="project-category"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
               شعبہ / کیٹیگری{' '}
-              <span className="font-latin text-xs text-[#6A7B75]">(Category)</span>
+              <span className="font-latin text-xs text-[#647280]">(Category)</span>
             </label>
             <select
               id="project-category"
@@ -294,7 +294,7 @@ export default function ProjectsManager({
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, category: e.target.value as ProjectCategory }))
               }
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-[#FAF8F5] focus:bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-[#FBF9F5] focus:bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             >
               {ALLOWED_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -307,9 +307,9 @@ export default function ProjectsManager({
           <div>
             <label
               htmlFor="project-location"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
-              مقام <span className="font-latin text-xs text-[#6A7B75]">(Location)</span>
+              مقام <span className="font-latin text-xs text-[#647280]">(Location)</span>
             </label>
             <input
               id="project-location"
@@ -317,17 +317,17 @@ export default function ProjectsManager({
               value={form.location}
               onChange={(e) => setForm((prev) => ({ ...prev, location: e.target.value }))}
               placeholder="ڈجکوٹ / چک نمبر"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             />
           </div>
 
           <div>
             <label
               htmlFor="project-metric"
-              className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+              className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
             >
               نمایاں تعداد یا اثر{' '}
-              <span className="font-latin text-xs text-[#6A7B75]">(Highlight Metric)</span>
+              <span className="font-latin text-xs text-[#647280]">(Highlight Metric)</span>
             </label>
             <input
               id="project-metric"
@@ -335,7 +335,7 @@ export default function ProjectsManager({
               value={form.metric}
               onChange={(e) => setForm((prev) => ({ ...prev, metric: e.target.value }))}
               placeholder="مثال: 500 مستحقین"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2]"
             />
           </div>
         </div>
@@ -343,10 +343,10 @@ export default function ProjectsManager({
         <div>
           <label
             htmlFor="project-description"
-            className="block text-sm font-semibold text-[#1A2421] mb-1 leading-[2]"
+            className="block text-sm font-semibold text-[#1A2530] mb-1 leading-[2]"
           >
             مکمل تفصیل{' '}
-            <span className="font-latin text-xs text-[#6A7B75]">(Description)</span>
+            <span className="font-latin text-xs text-[#647280]">(Description)</span>
           </label>
           <textarea
             id="project-description"
@@ -355,7 +355,7 @@ export default function ProjectsManager({
             value={form.description}
             onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
             placeholder="منصوبے کی مکمل اردو تفصیل یہاں درج کریں..."
-            className="w-full px-4 py-2.5 rounded-xl border border-[#064E3B]/20 bg-white focus:border-[#064E3B] focus:outline-none text-sm leading-[2.2]"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#0F1E2E]/20 bg-white focus:border-[#0F1E2E] focus:outline-none text-sm leading-[2.2]"
           />
         </div>
 
@@ -364,7 +364,7 @@ export default function ProjectsManager({
             <button
               type="button"
               onClick={cancelEdit}
-              className="px-5 py-2.5 rounded-xl border border-[#064E3B]/20 text-sm font-medium text-[#2C3B36] hover:bg-white leading-[2]"
+              className="px-5 py-2.5 rounded-xl border border-[#0F1E2E]/20 text-sm font-medium text-[#2C3B36] hover:bg-white leading-[2]"
             >
               منسوخ کریں (Cancel)
             </button>
@@ -372,9 +372,9 @@ export default function ProjectsManager({
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#047857] disabled:opacity-60 text-white font-semibold text-sm transition-colors leading-[2]"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F1E2E] hover:bg-[#172B40] disabled:opacity-60 text-white font-semibold text-sm transition-colors leading-[2]"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+            <Plus className="w-4 h-4 text-[#9A7B3E]" aria-hidden="true" />
             <span>
               {busy
                 ? 'محفوظ ہو رہا ہے...'
@@ -389,9 +389,9 @@ export default function ProjectsManager({
       {/* Filter & List of Existing Projects */}
       <div>
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <h3 className="text-lg font-bold text-[#064E3B] leading-[2]">
+          <h3 className="text-lg font-bold text-[#0F1E2E] leading-[2]">
             موجودہ فلاحی منصوبے{' '}
-            <span className="font-latin tabular-nums text-sm font-semibold text-[#B8860B]">
+            <span className="font-latin tabular-nums text-sm font-semibold text-[#7D612C]">
               ({visibleProjects.length})
             </span>
           </h3>
@@ -402,7 +402,7 @@ export default function ProjectsManager({
             onChange={(e) =>
               setFilterCategory(e.target.value as 'all' | ProjectCategory)
             }
-            className="px-3.5 py-2 rounded-xl border border-[#064E3B]/20 bg-white text-sm leading-[2]"
+            className="px-3.5 py-2 rounded-xl border border-[#0F1E2E]/20 bg-white text-sm leading-[2]"
           >
             <option value="all">سب کیٹیگریز (All)</option>
             {ALLOWED_CATEGORIES.map((cat) => (
@@ -413,33 +413,33 @@ export default function ProjectsManager({
           </select>
         </div>
 
-        <div className="divide-y divide-[#064E3B]/10 border border-[#064E3B]/12 rounded-2xl bg-white overflow-hidden">
+        <div className="divide-y divide-[#0F1E2E]/10 border border-[#0F1E2E]/12 rounded-2xl bg-white overflow-hidden">
           {visibleProjects.map((project) => (
             <div
               key={project.id}
-              className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#FAF8F5]/70 transition-colors"
+              className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#FBF9F5]/70 transition-colors"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8860B] font-semibold leading-[2]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#7D612C] font-semibold leading-[2]">
                   <span>{PROJECT_CATEGORY_META[project.category].labelUr}</span>
                   {project.location && (
                     <>
-                      <span aria-hidden="true" className="text-[#064E3B]/30">
+                      <span aria-hidden="true" className="text-[#0F1E2E]/30">
                         ·
                       </span>
-                      <span className="text-[#556660] font-normal">{project.location}</span>
+                      <span className="text-[#5C6773] font-normal">{project.location}</span>
                     </>
                   )}
                   {project.metric && (
                     <>
-                      <span aria-hidden="true" className="text-[#064E3B]/30">
+                      <span aria-hidden="true" className="text-[#0F1E2E]/30">
                         ·
                       </span>
-                      <span className="text-[#064E3B]">{project.metric}</span>
+                      <span className="text-[#0F1E2E]">{project.metric}</span>
                     </>
                   )}
                 </div>
-                <p className="text-base font-bold text-[#064E3B] leading-[2.1]">
+                <p className="text-base font-bold text-[#0F1E2E] leading-[2.1]">
                   {project.title}
                 </p>
                 <p className="text-sm text-[#4A5C56] leading-[2.2] mt-0.5">
@@ -452,7 +452,7 @@ export default function ProjectsManager({
                   type="button"
                   onClick={() => startEdit(project)}
                   aria-label={`ترمیم کریں: ${project.title}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#064E3B]/20 text-xs font-medium text-[#064E3B] hover:bg-[#F3EFE7] transition-colors leading-[2]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#0F1E2E]/20 text-xs font-medium text-[#0F1E2E] hover:bg-[#F3EFE8] transition-colors leading-[2]"
                 >
                   <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>ترمیم</span>

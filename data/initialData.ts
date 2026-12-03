@@ -1,4 +1,5 @@
 import type {
+  BusinessVenture,
   ImpactStat,
   MediaGalleryItem,
   ProfileSettings,
@@ -31,18 +32,81 @@ export const PROJECT_FILTER_TABS: Array<{ id: 'all' | ProjectCategory; labelUr: 
 export const INITIAL_PROFILE: ProfileSettings = {
   id: 'default-profile',
   full_name: 'حاجی افتخار حسین باؤ',
-  subtitle: 'ڈائریکٹر اسپائر کالج ڈجکوٹ',
-  badge_text: 'خدمتِ انسانیت کا مثالی مشن',
+  subtitle: 'ڈائریکٹر اسپائر کالج ڈجکوٹ · بین الاقوامی کاروباری و فلاحی شخصیت',
+  badge_text: 'شخصی پروفائل، کاروباری قیادت اور خدمتِ انسانیت',
   tagline:
-    'تعلیم، صاف پانی، باعزت روزگار اور خاموش فلاحِ عامہ کے ذریعے ڈجکوٹ اور گردونواح کے دیہات میں امید، وقار اور خوشحالی کی شمع روشن کرنے کا عزم۔',
-  bio_heading: 'خاموش خدمت، پائیدار اثرات اور ڈجکوٹ سے والہانہ وابستگی',
+    'بین الاقوامی امپورٹ، کسٹم کلیرنس، چائنہ تا پاکستان کنٹینر لاجسٹکس، حرمین حج و عمرہ سروسز، ٹاؤن ڈویلپمنٹ اور معیاری تعلیم کے ذریعے ترقی کی نئی راہیں اور خاموش فلاحِ عامہ کا عزم۔',
+  bio_heading: 'کاروباری بصیرت، تعلیمی قیادت اور بے لوث خدمتِ خلق کا امتزاج',
   bio_body:
-    'حاجی افتخار حسین باؤ ڈجکوٹ اور ملحقہ دیہات کی ایک باوقار، تعلیمی اور فلاحی شخصیت ہیں جنہوں نے اپنی زندگی کو بے لوث خدمتِ خلق اور فروغِ تعلیم کے لیے وقف کر رکھا ہے۔ بطور ڈائریکٹر اسپائر کالج ڈجکوٹ، وہ نوجوان نسل کو معیاری تعلیم اور فنی ہنر سے آراستہ کرنے کے ساتھ ساتھ سیکڑوں مستحق گھرانوں کی خاموش کفالت، دینی مراکز کی تعمیر، دیہات میں صاف پانی اور سولر ٹیوب ویلز کے جال، اور بے بس شہریوں کی داد رسی میں ہمہ وقت پیش پیش رہتے ہیں۔',
+    'حاجی افتخار حسین باؤ ڈجکوٹ اور ضلع فیصل آباد کی ایک معتبر کاروباری، تعلیمی اور سماجی شخصیت ہیں۔ بین الاقوامی امپورٹ شراکت داری، کسٹم کلیرنس، چائنہ ٹو پاکستان گڈز اینڈ کنٹینرز ہینڈلنگ، سعودی عرب میں حج و عمرہ ٹرانسپورٹ و ہوٹلز نیٹ ورک، اور ٹاؤن ڈویلپرز ڈجکوٹ فیصل آباد جیسے کلیدی شعبوں میں ان کی پیشہ ورانہ قیادت اعتماد کی علامت سمجھی جاتی ہے۔ بطور ڈائریکٹر اسپائر کالج ڈجکوٹ، وہ نوجوان نسل کو اعلیٰ تعلیم اور ہنر سے آراستہ کرنے کے ساتھ ساتھ سیکڑوں گھرانوں کی باوقار کفالت اور دیہی ترقی کے منصوبوں کی براہِ راست سرپرستی کر رہے ہیں۔',
   bio_highlight:
-    'ان کی فلاحی خدمات کا محور نمائش نہیں بلکہ مستحقین کی عزتِ نفس کا تحفظ اور ایسے مستقل منصوبوں کی بنیاد رکھنا ہے جن سے نسلیں فیض یاب ہوں۔',
+    'کامیاب تجارت کا حقیقی ثمر معاشرے کی خوشحالی، نوجوانوں کی تعلیم اور مستحق افراد کی عزتِ نفس کے تحفظ میں پوشیدہ ہے۔',
   profile_image_url: '/assets/aistudio/FB_IMG_1795796027260_7dc4489d.jpg',
   about_image_url: '/images/aspire-college.jpg',
 };
+
+export const INITIAL_BUSINESS_VENTURES: BusinessVenture[] = [
+  {
+    id: 'biz-importer',
+    index: '01',
+    title: 'امپورٹر پاٹنرشپ',
+    sector: 'بین الاقوامی تجارت و درآمدات',
+    description:
+      'عالمی تجارتی منڈیوں سے معیاری صنعتی و تجارتی اشیاء کی درآمد، مستحکم سپلائی چین اور قابلِ اعتماد بین الاقوامی کاروباری شراکت داری۔',
+    scope: 'گلوبل امپورٹ نیٹ ورک',
+    iconKey: 'import',
+  },
+  {
+    id: 'biz-customs',
+    index: '02',
+    title: 'کسٹم کلیرنس',
+    sector: 'پورٹ ہینڈلنگ و دستاویزی امور',
+    description:
+      'پاکستانی بندرگاہوں اور خشک گودیوں پر درآمدی و برآمدی کھیپوں کی تیز رفتار، شفاف اور قانونی کسٹم کلیرنس و دستاویزی معاونت۔',
+    scope: 'مکمل کسٹمز و ٹریڈ کمپلائنس',
+    iconKey: 'customs',
+  },
+  {
+    id: 'biz-china-logistics',
+    index: '03',
+    title: 'چائنہ ٹو پاکستان گڈز ہیڈلنگ اینڈ کنٹینرز ہیڈلنگ پاٹنرشپ',
+    sector: 'بین الاقوامی کارگو و لاجسٹکس',
+    description:
+      'چین کی تجارتی بندرگاہوں سے پاکستان تک کنٹینرز کی بکنگ، کارگو کنسولیڈیشن، محفوظ ترسیل اور منزل تک مکمل گڈز ہینڈلنگ۔',
+    scope: 'چین تا پاکستان فریٹ کوریڈور',
+    iconKey: 'shipping',
+  },
+  {
+    id: 'biz-aspire-college',
+    index: '04',
+    title: 'اسپائر کالج ڈجکوٹ برانچ',
+    sector: 'اعلیٰ تعلیم و کردار سازی',
+    description:
+      'ڈجکوٹ اور ملحقہ دیہات کے ایک ہزار سے زائد طلباء کے لیے معیاری انٹرمیڈیٹ تعلیم، جدید لیبارٹریز اور 100 سے زائد تعلیمی اسکالرشپس کا مرکز۔',
+    scope: 'ڈائریکٹر و تعلیمی قیادت',
+    iconKey: 'education',
+  },
+  {
+    id: 'biz-saudi-hajj',
+    index: '05',
+    title: 'سعودیہ عرب حج عمرہ ٹرانسپورٹ اینڈ ہوٹلز پاٹنرشپ',
+    sector: 'حرمین زائرین سروسز و مہمان نوازی',
+    description:
+      'سعودی عرب میں حج اور عمرہ زائرین کے لیے مکہ مکرمہ و مدینہ منورہ میں آرام دہ ٹرانسپورٹ فلیٹ اور معیاری ہوٹلز رہائش کی شراکت داری۔',
+    scope: 'مکہ مکرمہ و مدینہ منورہ',
+    iconKey: 'hajj',
+  },
+  {
+    id: 'biz-town-developers',
+    index: '06',
+    title: 'ٹاون ڈویلپرز ڈجکوٹ فیصل آباد پاٹنرشپ',
+    sector: 'رہائشی منصوبہ بندی و رئیل اسٹیٹ',
+    description:
+      'ڈجکوٹ اور فیصل آباد میں جدید رہائشی کالونیوں، پختہ شہری انفراسٹرکچر اور بااعتماد رئیل اسٹیٹ ڈویلپمنٹ میں اسٹریٹجک شراکت داری۔',
+    scope: 'ڈجکوٹ · ضلع فیصل آباد',
+    iconKey: 'realestate',
+  },
+];
 
 export const INITIAL_IMPACT_STATS: ImpactStat[] = [
   {
@@ -370,6 +434,96 @@ export const WATER_VILLAGES: WaterVillage[] = [
 
 export const INITIAL_MEDIA_GALLERY: MediaGalleryItem[] = [
   {
+    id: 'media-vip-parvez-elahi',
+    title: 'سابق وزیرِ اعلیٰ پنجاب چوہدری پرویز الٰہی کے ہمراہ ملاقات',
+    caption: 'علاقائی ترقی، تعلیمی فروغ اور عوامی فلاح کے امور پر اہم مشاورت',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM__1__9eefb246.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM__1__9eefb246.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-cpo-tanveer',
+    title: 'سی پی او فیصل آباد تنویر حسین کے ہمراہ خصوصی ملاقات',
+    caption: 'شہداءِ پولیس کے خاندانوں کی کفالت اور امن و امان میں سماجی تعاون',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM__2__1e42d700.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM__2__1e42d700.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-sessions-faisalabad',
+    title: 'ڈسٹرکٹ اینڈ سیشنز سنٹرل فیصل آباد میں فلاحی دستاویزات کی حوالگی',
+    caption: 'نادار افراد اور مستحق سائلین کی قانونی و فلاحی معاونت سے متعلق پیش رفت',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.06_PM__1__2fc17ee3.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.06_PM__1__2fc17ee3.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-bar-association',
+    title: 'ڈسٹرکٹ بار ایسوسی ایشن فیصل آباد — قائدِ اعظم ہال',
+    caption: 'وکلاء برادری سے ملاقات اور سماجی و قانونی فلاحی منصوبوں پر تبادلۂ خیال',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM_e856e239.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.07_PM_e856e239.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-police-officer-1',
+    title: 'سینئر پولیس افسر کے ہمراہ فلاحی و عوامی رابطہ اجلاس',
+    caption: 'علاقائی سیکیورٹی، تھانہ ڈجکوٹ سہولیات اور سماجی شراکت داری',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.06_PM_70b35693.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.06_PM_70b35693.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-police-officer-2',
+    title: 'ضلعی پولیس قیادت کے ساتھ خصوصی دفتر میں ملاقات',
+    caption: 'ادارہ جاتی تعاون اور شہری فلاحی منصوبوں کی ہم آہنگی',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM_6827308a.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM_6827308a.jpeg',
+    category: 'institutions',
+  },
+  {
+    id: 'media-faisalabad-meeting-1',
+    title: 'ضلعی انتظامیہ فیصل آباد میں وفد کے ہمراہ اجلاس',
+    caption: 'ڈجکوٹ و ملحقہ دیہات کے ترقیاتی اور فلاحی مسائل پر بریفنگ',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM__1__3789b1cc.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM__1__3789b1cc.jpeg',
+    category: 'welfare',
+  },
+  {
+    id: 'media-faisalabad-meeting-2',
+    title: 'اہلِ علاقہ اور عمائدین کے وفد کی انتظامیہ سے اہم نشست',
+    caption: 'سولر ٹیوب ویلز، صاف پانی اور تعلیمی سہولیات کے لیے مشترکہ لائحہ عمل',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM__2__c405c37a.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.08_PM__2__c405c37a.jpeg',
+    category: 'welfare',
+  },
+  {
+    id: 'media-faisalabad-meeting-3',
+    title: 'فیصل آباد کانفرنس ہال میں ترقیاتی امور پر گفتگو',
+    caption: 'ڈجکوٹ میں شہری و دیہی انفراسٹرکچر کی بہتری کے لیے تجاویز پیش کرتے ہوئے',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.09_PM__1__5d4d936c.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.09_PM__1__5d4d936c.jpeg',
+    category: 'welfare',
+  },
+  {
+    id: 'media-faisalabad-meeting-4',
+    title: 'کمشنریٹ / ضلعی سطح کا مشاورتی اجلاس فیصل آباد',
+    caption: 'مقامی وفد کے ہمراہ عوامی مسائل کے فوری حل کے لیے مشترکہ اجلاس',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.09_PM_2ab57140.jpeg',
+    thumbnail_url: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_7.18.09_PM_2ab57140.jpeg',
+    category: 'institutions',
+  },
+  {
     id: 'media-1',
     title: 'جامع مسجد تھانہ ڈجکوٹ',
     caption: '1000 نمازیوں کی گنجائش والی کشادہ مسجد اور جدید وضو خانے کی تعمیر',
@@ -416,11 +570,11 @@ export const INITIAL_MEDIA_GALLERY: MediaGalleryItem[] = [
   },
   {
     id: 'media-6',
-    title: 'فلاحی خدمات اور سولر نیٹ ورک کی ڈاکومنٹری جھلکی',
-    caption: 'ڈجکوٹ اور ملحقہ 11 دیہات میں جاری فلاحی و تعلیمی منصوبوں کی ویڈیو رپورٹ (ایڈمن پینل سے YouTube یا MP4 لنک شامل کیا جا سکتا ہے)',
-    media_type: 'video',
-    media_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-    thumbnail_url: '/images/solar-tubewell.jpg',
-    category: 'water',
+    title: 'سعودیہ حج و عمرہ خدمات اور زائرین کی میزبانی',
+    caption: 'مکہ مکرمہ و مدینہ منورہ میں ٹرانسپورٹ، ہوٹلز اور 500 مستحقین کے لیے عمرہ ٹکٹس',
+    media_type: 'photo',
+    media_url: '/assets/aistudio/FB_IMG_1795796027260_7dc4489d.jpg',
+    thumbnail_url: '/assets/aistudio/FB_IMG_1795796027260_7dc4489d.jpg',
+    category: 'religious',
   },
 ];
